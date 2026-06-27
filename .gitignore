@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.DS_Store
+*.log
+npm-debug.log*
+# config local con claves (no compartir)
+config.json
+.enith/

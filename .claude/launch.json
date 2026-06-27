@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "enith",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "GEMINI_API_KEY=${GEMINI_API_KEY:-dummy_preview_key} ENITH_CONFIG_PATH=/tmp/enith_preview_config.json PORT=8787 node server/standalone.js"],
+      "port": 8787
+    }
+  ]
+}

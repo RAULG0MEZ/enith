@@ -1,0 +1,71 @@
+{
+  "name": "enith",
+  "version": "0.1.0",
+  "description": "Enith — asistente personal por voz y visión con Gemini Live, palabra de activación y app de escritorio.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server/standalone.js",
+    "dev": "node --watch server/standalone.js",
+    "app": "electron .",
+    "dist": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac",
+    "check": "node server/check.js",
+    "setup-gimbal": "bash scripts/setup-gimbal.sh",
+    "start-gimbal": "$HOME/.enith/insta360link-controller/host/linkctl-daemon/build/linkctl-daemon"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@google/genai": "^2.9.0",
+    "dotenv": "^17.0.0",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.0.0",
+    "onnxruntime-web": "^1.27.0"
+  },
+  "build": {
+    "appId": "com.milemedia.enith",
+    "productName": "Enith",
+    "asar": false,
+    "files": [
+      "electron/**",
+      "server/**",
+      "public/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/gimbal",
+        "to": "gimbal"
+      },
+      {
+        "from": "resources/control",
+        "to": "control"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Enith necesita el micrófono para escucharte y responder por voz.",
+        "NSCameraUsageDescription": "Enith usa la cámara para verte cuando lo permites."
+      }
+    }
+  }
+}
